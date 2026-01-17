@@ -1,9 +1,21 @@
 import express from 'express'
+import dotenv from 'dotenv'
+dotenv.config()
 
 const app = express()
 
 import usersRouter from './routers/users.js'
 import studentsRouter from './routers/students.js'  
+
+
+import connectDB from './config/mongodb.js'
+
+connectDB();
+
+app.use((req,res,next)=>{
+  console.log('Request URL:', process.env.DBNAME);
+  next();
+})
 
 app.use('/users', usersRouter)
 app.use('/students', studentsRouter)
