@@ -16,11 +16,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-    },
-    phone: {
-      type: Number,
-      required: true,
-    },
+    }
   },
   { timestamps: true }
 );

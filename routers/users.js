@@ -14,9 +14,13 @@ router.use(bodyParser.json())
 import validate from '../middlewares/validate.js';
 import createUserSchema  from '../validators/user-validation.js';
 
-router.post('/addusers', validate(createUserSchema), (req, res) => {
+router.post('/adduser', validate(createUserSchema), async (req, res) => {
     console.log(req.body)
-    res.send(req.body)
+    
+     const insertResult = await User.insertMany(req.body);
+    console.log(insertResult);
+   
+    res.send(insertResult)
 })
 
 router.get('/getusers', async (req, res) => {
