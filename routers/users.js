@@ -1,7 +1,8 @@
 import express from 'express'
 const router = express.Router()
 import bodyParser from 'body-parser'  
-import User from '../models/User.js'  
+import User from '../models/User.js' 
+import mongoose from "mongoose"; 
 // // middleware that is specific to this router
 // const timeLog = (req, res, next) => {
 //   console.log('Time: ', Date.now())
@@ -18,9 +19,20 @@ router.post('/addusers', validate(createUserSchema), (req, res) => {
     res.send(req.body)
 })
 
-router.get('/getusers', (req, res) => {
-   let UserDetails= User.find()
-  res.json(UserDetails)
+router.get('/getusers', async (req, res) => {
+   const users = await User.find();
+   console.log(users)
+  res.json(users)
+})
+
+router.get('/getuserbyid/:id', async (req, res) => {
+   const userId = req.params.id;
+   console.log(userId);
+ 
+   const uid = new mongoose.Types.ObjectId(userId);
+   const users = await User.find({ _id: uid });
+   console.log(users)
+  res.json(users)
 })
 
 router.delete('/deleteusers/:sid', (req, res) => {

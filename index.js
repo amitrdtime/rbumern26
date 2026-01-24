@@ -17,9 +17,15 @@ app.use((req,res,next)=>{
   next();
 })
 
-app.use('/users', usersRouter)
-app.use('/students', studentsRouter)
+connectDB()
+.then(() => {
+  app.use('/users', usersRouter)
+  app.use('/students', studentsRouter)
 
-app.listen(5000, () => {
-  console.log('Server is running on http://localhost:5000')
-})
+  app.listen(5000, () => {
+    console.log('Server is running on http://localhost:5000')
+  })
+}).catch((error) => {
+  console.error('MongoDB connection error:', error);
+});
+
